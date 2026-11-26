@@ -1,0 +1,158 @@
+@font-face {
+  font-family: "Libre Caslon Text";
+  src: url("fonts/libre-caslon-text.woff") format("woff");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Libre Caslon Text";
+  src: url("fonts/libre-caslon-text-italic.woff") format("woff");
+  font-weight: 400 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light dark;
+  --paper: #faf9f6;
+  --ink: #232220;
+  --muted: #6c6962;
+  --rule: #d7d4cc;
+  --selection: #e7e2d6;
+  --serif: "Libre Caslon Text", "Iowan Old Style", Georgia, serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #1b1b1a;
+    --ink: #efede7;
+    --muted: #aaa79f;
+    --rule: #42413c;
+    --selection: #4a473f;
+  }
+}
+*, *::before, *::after { box-sizing: border-box; }
+html {
+  font-size: 100%;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  background: var(--paper);
+}
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--paper);
+  font-family: var(--serif);
+  font-size: 1.125rem;
+  line-height: 1.7;
+  overflow-wrap: break-word;
+}
+::selection { color: var(--ink); background: var(--selection); }
+.page {
+  width: calc(100% - 3rem);
+  max-width: 640px;
+  margin-inline: auto;
+  padding-top: max(1.75rem, env(safe-area-inset-top));
+  padding-bottom: max(3rem, env(safe-area-inset-bottom));
+}
+.journey { text-align: center; }
+.day-label {
+  display: block;
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  font-variant-numeric: lining-nums;
+}
+.progress-track {
+  width: 9rem;
+  max-width: 100%;
+  height: 1px;
+  margin: 0.875rem auto 0;
+  background: var(--rule);
+}
+.progress-fill { display: block; width: 2.5%; height: 100%; background: var(--ink); }
+.chapter-header { margin-top: 2.625rem; text-align: center; }
+h1 {
+  max-width: 38rem;
+  margin: 0 auto;
+  font-size: clamp(2.5rem, 12vw, 4.5rem);
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+/* The phrase stays together when it fits; enlarged text can still wrap. */
+.keep-together { display: inline-block; max-width: 100%; }
+.opening-verse { max-width: 25rem; margin: 1.75rem auto 0; }
+.opening-verse + .opening-verse { margin-top: 1.25rem; }
+.opening-verse blockquote { margin: 0; }
+.opening-verse p {
+  margin: 0;
+  font-size: 1.125rem;
+  font-style: italic;
+  line-height: 1.55;
+  text-wrap: balance;
+}
+.opening-verse figcaption {
+  margin-top: 0.75rem;
+  color: var(--muted);
+  font-size: 0.75rem;
+  line-height: 1.6;
+  text-wrap: balance;
+}
+.opening-verse cite { font-style: normal; }
+.chapter-body {
+  max-width: 35rem;
+  margin: 2.625rem auto 0;
+  font-size: 1.125rem;
+  line-height: 1.7;
+}
+.prose { font-size: 1.125rem; line-height: 1.7; }
+.prose p { margin: 0 0 1.25rem; }
+.prose p:last-child { margin-bottom: 0; }
+.prose strong { font-weight: 700; }
+.prose blockquote { margin: 1.5rem 1.25rem; font-style: italic; }
+.prose ol, .prose ul { padding-left: 1.5rem; margin: 0 0 1.25rem; }
+.prose li + li { margin-top: 0.625rem; }
+.prose h2 { margin: 1.75rem 0 0.75rem; font-size: 1.375rem; line-height: 1.35; }
+.day-close {
+  margin-top: 2.5rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--rule);
+}
+.day-close .kicker {
+  margin: 0 0 0.25rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+.day-close h2 {
+  margin: 0 0 1.25rem;
+  font-size: 1.375rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+.day-close p { margin: 0 0 1rem; font-size: 1.125rem; line-height: 1.7; }
+.day-close p:last-child { margin-bottom: 0; }
+.completion { max-width: 35rem; margin: 3rem auto 0; }
+.completion p { margin: 0; color: var(--muted); font-size: 0.875rem; line-height: 1.7; }
+.completion strong { color: var(--ink); font-weight: 700; }
+@media (min-width: 700px) {
+  .page { padding-top: 3rem; padding-bottom: 4rem; }
+  .chapter-header { margin-top: 3.25rem; }
+  .opening-verse { margin-top: 2rem; }
+  .opening-verse + .opening-verse { margin-top: 1.5rem; }
+  .chapter-body { margin-top: 3.25rem; }
+  .completion { margin-top: 3.5rem; }
+}
+@media (max-width: 350px) {
+  .page { width: calc(100% - 2.5rem); }
+  .chapter-header { margin-top: 2.25rem; }
+}
+@media print {
+  :root { color-scheme: light; --paper: #fff; --ink: #171613; --muted: #5b5750; --rule: #c8c3ba; }
+  .page { width: 100%; max-width: 640px; padding: 0; }
+  .chapter-header { margin-top: 2rem; }
+  h1 { font-size: 2.75rem; }
+  .opening-verse, .day-close, .completion { break-inside: avoid; }
+  p { orphans: 3; widows: 3; }
+}
