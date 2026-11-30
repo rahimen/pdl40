@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#faf9f6">
+  <title>My Covenant · 40 days</title>
+  <meta name="description" content="Sign a 40-day covenant to discover God’s purpose for your life, together.">
+  <link rel="icon" type="image/png" sizes="180x180" href="../assets/apple-touch-icon.png">
+  <style>
+    @font-face {
+      font-family: "Libre Caslon Text";
+      src: url("../assets/fonts/libre-caslon-text.woff") format("woff");
+      font-weight: 400 700;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Libre Caslon Text";
+      src: url("../assets/fonts/libre-caslon-text-italic.woff") format("woff");
+      font-weight: 400 700;
+      font-style: italic;
+      font-display: swap;
+    }
+    :root {
+      --paper: #faf9f6;
+      --ink: #232220;
+      --muted: #6c6962;
+      --rule: #d7d4cc;
+      --serif: "Libre Caslon Text", "Iowan Old Style", Georgia, serif;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--serif); }
+    body { font-size: 1.125rem; line-height: 1.6; }
+    .page {
+      width: calc(100% - 3rem);
+      max-width: 28rem;
+      margin: 0 auto;
+      padding: max(1.75rem, env(safe-area-inset-top)) 0 max(3rem, env(safe-area-inset-bottom));
+    }
+    h1 {
+      margin: 0 0 1.5rem;
+      text-align: center;
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      line-height: 1.15;
+    }
+    .promise {
+      margin: 0 0 1.75rem;
+      font-size: 1.25rem;
+      font-style: italic;
+      line-height: 1.45;
+      text-align: center;
+      text-wrap: balance;
+    }
+    label { display: block; margin: 0 0 0.3rem; color: var(--muted); font-size: 0.8125rem; }
+    input[type="text"] {
+      width: 100%;
+      margin: 0 0 1.1rem;
+      padding: 0.55rem 0.15rem 0.4rem;
+      border: 0;
+      border-bottom: 1px solid var(--ink);
+      border-radius: 0;
+      background: transparent;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 1.125rem;
+      outline: none;
+    }
+    input[type="text"]:focus { border-bottom-width: 2px; }
+    .pad-wrap { margin: 0 0 1.1rem; }
+    .pad-wrap canvas {
+      display: block;
+      width: 100%;
+      height: 7rem;
+      background: #fff;
+      border: 1px solid var(--rule);
+      border-radius: 0.2rem;
+      touch-action: none;
+      cursor: crosshair;
+    }
+    .pad-actions { display: flex; justify-content: flex-end; margin-top: 0.25rem; }
+    .pad-actions button {
+      border: 0;
+      background: none;
+      padding: 0.25rem 0;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.8125rem;
+      cursor: pointer;
+    }
+    .date { margin: 0 0 1.75rem; color: var(--muted); font-size: 0.9375rem; }
+    .verse {
+      margin: 0 0 0.5rem;
+      font-style: italic;
+      font-size: 1rem;
+      line-height: 1.55;
+    }
+    .verse-ref { margin: 0 0 1.75rem; color: var(--muted); font-size: 0.75rem; }
+    .source { margin: 0 0 1.5rem; color: var(--muted); font-size: 0.75rem; line-height: 1.5; text-align: center; }
+    .sign {
+      display: block;
+      width: 100%;
+      padding: 0.85rem 1rem;
+      border: 1px solid var(--ink);
+      background: var(--ink);
+      color: var(--paper);
+      font-family: inherit;
+      font-size: 1.0625rem;
+      cursor: pointer;
+    }
+    .sign:disabled { opacity: 0.45; cursor: default; }
+    .hint { margin: 0.75rem 0 0; color: var(--muted); font-size: 0.8125rem; text-align: center; }
+    .error { margin: 0.6rem 0 0; color: #8a2a2a; font-size: 0.875rem; text-align: center; }
+    .result { margin-top: 1.5rem; display: none; }
+    .result.show { display: block; }
+    .result img { width: 100%; border: 1px solid var(--rule); background: #fff; }
+    .result p { margin: 0.75rem 0 0; color: var(--muted); font-size: 0.875rem; text-align: center; }
+    .share {
+      display: none;
+      width: 100%;
+      margin-top: 0.75rem;
+      padding: 0.75rem 1rem;
+      border: 1px solid var(--ink);
+      background: transparent;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+    .share.show { display: block; }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <h1>My Covenant</h1>
+    <p class="promise">With God’s help, I commit the next 40 days of my life to discovering God’s purpose for my life.</p>
+
+    <label for="your-name">Your name</label>
+    <input id="your-name" type="text" autocomplete="name" enterkeyhint="next">
+
+    <label for="partner-name">Partner’s name</label>
+    <input id="partner-name" type="text" autocomplete="off" enterkeyhint="done">
+
+    <div class="pad-wrap">
+      <label>Your signature</label>
+      <canvas id="pad" width="600" height="220" aria-label="Sign with your finger"></canvas>
+      <div class="pad-actions"><button type="button" id="clear">Clear signature</button></div>
+    </div>
+
+    <p class="date" id="date-line"></p>
+
+    <p class="verse">“Two are better than one; because they have a good reward for their labour. For if they fall, the one will lift up his fellow: but woe to him that is alone when he falleth; for he hath not another to help him up. Again, if two lie together, then they have heat: but how can one be warm alone? And if one prevail against him, two shall withstand him; and a threefold cord is not quickly broken.”</p>
+    <p class="verse-ref">Ecclesiastes 4:9-12 (KJV)</p>
+    <p class="source">A short quotation from the covenant in The Purpose Driven Life by Rick Warren. Read the introduction in your own copy of the book first.</p>
+
+    <button type="button" class="sign" id="sign">Sign and save</button>
+    <p class="hint">No account needed. The signed page is saved as a picture on your phone.</p>
+    <p class="error" id="error" hidden></p>
+
+    <div class="result" id="result">
+      <img id="preview" alt="Your signed covenant">
+      <button type="button" class="share" id="share">Share or save to Photos</button>
+      <p>If the file did not save, long-press the picture and choose Save Image.</p>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var dateLine = document.getElementById("date-line");
+      var today = new Intl.DateTimeFormat("en-GB", {
+        timeZone: "Europe/Oslo",
+        day: "numeric",
+        month: "long",
+        year: "numeric"
+      }).format(new Date());
+      dateLine.textContent = today;
+
+      var canvas = document.getElementById("pad");
+      var ctx = canvas.getContext("2d");
+      var drawing = false;
+      var dirty = false;
+      var last = null;
+
+      function sizeCanvas() {
+        var cssW = canvas.getBoundingClientRect().width;
+        var cssH = 112;
+        var dpr = Math.min(window.devicePixelRatio || 1, 3);
+        canvas.width = Math.round(cssW * dpr);
+        canvas.height = Math.round(cssH * dpr);
+        canvas.style.height = cssH + "px";
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.lineWidth = 2;
+        ctx.lineCap = "round";
+        ctx.lineJoin = "round";
+        ctx.strokeStyle = "#232220";
+        dirty = false;
+      }
+      sizeCanvas();
+
+      function pos(e) {
+        var r = canvas.getBoundingClientRect();
+        var p = e.touches ? e.touches[0] : e;
+        return { x: p.clientX - r.left, y: p.clientY - r.top };
+      }
+      function start(e) {
+        e.preventDefault();
+        drawing = true;
+        last = pos(e);
+      }
+      function move(e) {
+        if (!drawing) return;
+        e.preventDefault();
+        var p = pos(e);
+        ctx.beginPath();
+        ctx.moveTo(last.x, last.y);
+        ctx.lineTo(p.x, p.y);
+        ctx.stroke();
+        last = p;
+        dirty = true;
+      }
+      function end(e) {
+        if (!drawing) return;
+        e.preventDefault();
+        drawing = false;
+        last = null;
+      }
+      canvas.addEventListener("pointerdown", start);
+      canvas.addEventListener("pointermove", move);
+      canvas.addEventListener("pointerup", end);
+      canvas.addEventListener("pointerleave", end);
+      canvas.addEventListener("pointercancel", end);
+      document.getElementById("clear").addEventListener("click", function () {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        dirty = false;
+      });
+
+      var lastBlob = null;
+      var errorEl = document.getElementById("error");
+      var result = document.getElementById("result");
+      var preview = document.getElementById("preview");
+      var shareBtn = document.getElementById("share");
+
+      function showError(msg) {
+        errorEl.hidden = !msg;
+        errorEl.textContent = msg || "";
+      }
+
+      function wrap(c, text, x, y, maxW, lineH) {
+        var words = text.split(" ");
+        var line = "";
+        var yy = y;
+        for (var i = 0; i < words.length; i++) {
+          var test = line ? line + " " + words[i] : words[i];
+          if (c.measureText(test).width > maxW && line) {
+            c.fillText(line, x, yy);
+            line = words[i];
+            yy += lineH;
+          } else {
+            line = test;
+          }
+        }
+        if (line) {
+          c.fillText(line, x, yy);
+          yy += lineH;
+        }
+        return yy;
+      }
+
+      document.getElementById("sign").addEventListener("click", function () {
+        var your = document.getElementById("your-name").value.trim();
+        var partner = document.getElementById("partner-name").value.trim();
+        showError("");
+        if (!your) { showError("Please write your name."); return; }
+        if (!dirty) { showError("Please sign with your finger."); return; }
+
+        var w = 1200, h = 1680;
+        var out = document.createElement("canvas");
+        out.width = w;
+        out.height = h;
+        var c = out.getContext("2d");
+        c.fillStyle = "#faf9f6";
+        c.fillRect(0, 0, w, h);
+        c.fillStyle = "#232220";
+        c.textAlign = "center";
+        c.font = "700 72px \"Libre Caslon Text\", Georgia, serif";
+        c.fillText("My Covenant", w / 2, 160);
+        c.font = "italic 40px \"Libre Caslon Text\", Georgia, serif";
+        var y = wrap(c, "With God’s help, I commit the next 40 days of my life to discovering God’s purpose for my life.", 100, 280, 1000, 58);
+
+        c.textAlign = "left";
+        c.font = "16px \"Libre Caslon Text\", Georgia, serif";
+        c.fillStyle = "#6c6962";
+        c.fillText("Your name", 100, y + 70);
+        c.fillStyle = "#232220";
+        c.font = "36px \"Libre Caslon Text\", Georgia, serif";
+        c.fillText(your, 100, y + 120);
+        c.beginPath();
+        c.moveTo(100, y + 136);
+        c.lineTo(540, y + 136);
+        c.strokeStyle = "#232220";
+        c.lineWidth = 2;
+        c.stroke();
+
+        c.font = "16px \"Libre Caslon Text\", Georgia, serif";
+        c.fillStyle = "#6c6962";
+        c.fillText("Partner’s name", 660, y + 70);
+        c.fillStyle = "#232220";
+        c.font = "36px \"Libre Caslon Text\", Georgia, serif";
+        c.fillText(partner || " ", 660, y + 120);
+        c.beginPath();
+        c.moveTo(660, y + 136);
+        c.lineTo(1100, y + 136);
+        c.stroke();
+
+        c.font = "16px \"Libre Caslon Text\", Georgia, serif";
+        c.fillStyle = "#6c6962";
+        c.fillText("Signature", 100, y + 200);
+        var sigW = 1000, sigH = 260;
+        c.fillStyle = "#ffffff";
+        c.fillRect(100, y + 216, sigW, sigH);
+        c.strokeStyle = "#d7d4cc";
+        c.strokeRect(100, y + 216, sigW, sigH);
+        c.drawImage(canvas, 100, y + 216, sigW, sigH);
+
+        c.fillStyle = "#6c6962";
+        c.font = "28px \"Libre Caslon Text\", Georgia, serif";
+        c.fillText(today, 100, y + 530);
+
+        c.fillStyle = "#232220";
+        c.font = "italic 28px \"Libre Caslon Text\", Georgia, serif";
+        var verse = "Two are better than one; because they have a good reward for their labour. For if they fall, the one will lift up his fellow: but woe to him that is alone when he falleth; for he hath not another to help him up. Again, if two lie together, then they have heat: but how can one be warm alone? And if one prevail against him, two shall withstand him; and a threefold cord is not quickly broken.";
+        var vy = wrap(c, verse, 100, y + 600, 1000, 42);
+        c.fillStyle = "#6c6962";
+        c.font = "22px \"Libre Caslon Text\", Georgia, serif";
+        c.fillText("Ecclesiastes 4:9-12 (KJV)", 100, vy + 16);
+
+        out.toBlob(function (blob) {
+          if (!blob) { showError("Could not make the image. Please try again."); return; }
+          lastBlob = blob;
+          var url = URL.createObjectURL(blob);
+          preview.src = url;
+          result.classList.add("show");
+          var a = document.createElement("a");
+          a.href = url;
+          a.download = "pdl40-covenant.png";
+          a.click();
+          var file = new File([blob], "pdl40-covenant.png", { type: "image/png" });
+          if (navigator.canShare && navigator.canShare({ files: [file] })) {
+            shareBtn.classList.add("show");
+          }
+          result.scrollIntoView({ behavior: "smooth", block: "start" });
+        }, "image/png");
+      });
+
+      shareBtn.addEventListener("click", function () {
+        if (!lastBlob) return;
+        var file = new File([lastBlob], "pdl40-covenant.png", { type: "image/png" });
+        navigator.share({ files: [file], title: "My Covenant" }).catch(function () {});
+      });
+    })();
+  </script>
+</body>
+</html>
